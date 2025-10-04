@@ -1,32 +1,19 @@
-# from fastapi import FastAPI, APIRouter
-# from config import collection
-# from database.schema import People
-# app = FastAPI()
-# router = APIRouter()
-
-# app.include_router(router)
-
-
-# # @router.get('/')
-# # async def getFullList():
-# #     return
-
-# @router.post("/create", response_model=People,description='Create entry for new person')
-# async def createentery(request:People):
-
-
-# # @app.get("/")
-# # async def homepage():
-# #     return { 'Message' : 'Hello Akshay'}
-
-
 from fastapi import FastAPI, APIRouter, HTTPException
 from config import collection
 from database.schema import People
 from datetime import datetime
 from fastapi.encoders import jsonable_encoder
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # change to your frontend URL if needed
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 router = APIRouter()
@@ -51,7 +38,7 @@ async def create_entry(request: People):
     return data
 
 
-@router.get("/", description="List all people")
+@router.get("/getFullList", description="List all people")
 async def get_all():
     return list(collection.find({}, {"_id": 0}))
 
